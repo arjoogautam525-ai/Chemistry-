@@ -1,0 +1,2271 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IUPAC नाम एवं संरचना जनरेटर - कक्षा 12 रसायन विज्ञान</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --primary-soft: #e0f2fe;
+    --accent: #059669;
+    --accent-soft: #d1fae5;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 60%, #059669 100%);
+    color: #fff;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .brand p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.92;
+  }
+
+  .rules-btn {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+
+  .rules-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 12px 48px;
+  }
+
+  /* Mode Switch Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .tab-btn {
+    min-height: 48px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--muted);
+    background: transparent;
+    transition: all 0.18s ease;
+    padding: 8px 10px;
+  }
+
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Tab 1 Search Input */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .input-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 42px 10px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .gen-btn {
+    min-height: 48px;
+    padding: 10px 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 1 1 160px;
+  }
+
+  .gen-btn:hover {
+    background: var(--primary-dark);
+  }
+
+  .gen-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Quick Chips */
+  .chips-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 12px 0 8px;
+  }
+
+  .chips-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border: 1px solid #bae6fd;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    background: #bae6fd;
+  }
+
+  .chip:active {
+    transform: scale(0.97);
+  }
+
+  /* Alert / Error Box */
+  .status-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .status-box.error {
+    display: block;
+    background: var(--danger-soft);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .status-box.info {
+    display: block;
+    background: var(--warn-soft);
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+
+  /* Tab 2 Builder Controls */
+  .chain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .stepper-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .c-btn {
+    min-width: 40px;
+    min-height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .c-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary-dark);
+  }
+
+  .reset-btn {
+    min-height: 42px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #fca5a5;
+    background: var(--danger-soft);
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .hint-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: #065f46;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #6ee7b7;
+  }
+
+  .sub-palette-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+
+  .sub-palette-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .selected-c-badge {
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 7px;
+  }
+
+  .sub-btn {
+    min-height: 48px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  .sub-btn:hover {
+    border-color: var(--primary);
+  }
+
+  .sub-btn:active {
+    transform: scale(0.96);
+  }
+
+  .sub-btn.clear-sub {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+  }
+
+  .sub-btn.bond-sub {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+  }
+
+  .sub-formula {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .sub-name {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Result Hero Banner */
+  .result-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .result-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .result-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #38bdf8;
+    font-weight: 800;
+  }
+
+  .result-hi {
+    margin: 2px 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .result-en {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fde047;
+  }
+
+  .formula-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .pill strong {
+    color: #93c5fd;
+  }
+
+  /* SVG Diagram Box */
+  .diagram-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .view-toggles {
+    display: flex;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+  }
+
+  .view-btn {
+    min-height: 36px;
+    padding: 5px 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .view-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .svg-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 18px 18px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 270px;
+  }
+
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    user-select: none;
+  }
+
+  .diagram-footer {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .num-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 38px;
+  }
+
+  .num-toggle input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+  }
+
+  .class-badge {
+    background: var(--accent-soft);
+    color: #065f46;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+
+  /* Breakdown Grid */
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .bd-item {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+
+  .bd-item span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .bd-item strong {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .rule-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-head h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .close-modal {
+    min-width: 40px;
+    min-height: 40px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background: #f1f5f9;
+    font-weight: 800;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">C₁₂</div>
+      <div>
+        <h1>IUPAC नाम एवं संरचना जनरेटर</h1>
+        <p>कक्षा 12 रसायन विज्ञान &bull; हिंदी + English</p>
+      </div>
+    </div>
+    <button type="button" class="rules-btn" id="openRulesBtn">नियम चार्ट</button>
+  </div>
+</header>
+
+<main>
+  <!-- Mode Tabs -->
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" id="tabNameToStruct">1. नाम लिखें ➔ संरचना देखें</button>
+    <button type="button" class="tab-btn" id="tabStructToName">2. संरचना बनाएं ➔ नाम जानें</button>
+  </div>
+
+  <!-- TAB 1: NAME -> STRUCTURE -->
+  <section id="panelNameToStruct" class="card">
+    <h2 class="section-title">कोई भी IUPAC नाम लिखें (हिंदी या अंग्रेजी में):</h2>
+    <div class="search-row">
+      <div class="input-wrap">
+        <input type="text" id="iupacInput" class="search-input" placeholder="जैसे: 2-chlorobutane, ethanol, प्रोपेनोन, benzene..." autocomplete="off">
+        <button type="button" class="clear-btn" id="clearInputBtn" title="साफ़ करें">✕</button>
+      </div>
+      <button type="button" class="gen-btn" id="generateBtn">संरचना बनाएं</button>
+    </div>
+
+    <div id="statusBox" class="status-box"></div>
+
+    <div class="chips-label">बोर्ड परीक्षा के 16 प्रमुख उदाहरण (एक क्लिक में देखें):</div>
+    <div class="chips-grid" id="quickChipsContainer"></div>
+  </section>
+
+  <!-- TAB 2: STRUCTURE -> NAME -->
+  <section id="panelStructToName" class="card hidden">
+    <div class="chain-controls">
+      <div>
+        <div class="section-title" style="margin-bottom:6px;">स्टेप 1: मुख्य कार्बन श्रृंखला चुनें (C1 से C8)</div>
+        <div class="stepper-group" id="chainButtonsGroup">
+          <button type="button" class="step-btn" id="decChainBtn" title="कार्बन कम करें">−</button>
+          <div id="cNumberBtns" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+          <button type="button" class="step-btn" id="incChainBtn" title="कार्बन बढ़ाएं">+</button>
+        </div>
+      </div>
+      <button type="button" class="reset-btn" id="resetBuilderBtn">रीसेट करें (Reset)</button>
+    </div>
+
+    <div class="hint-banner">
+      <strong>आसान तरीका:</strong> नीचे चित्र में किसी भी <strong>कार्बन (C)</strong> पर टैप करें और नीचे से समूह जोड़ें, या दो कार्बन के बीच की <strong>लाइन (—)</strong> पर टैप करके एकल / द्वि (=) / त्रि (≡) बंध बदलें।
+    </div>
+
+    <div class="sub-palette-box">
+      <div class="sub-palette-header">
+        <div>
+          <span class="selected-c-badge" id="selectedCarbonBadge">C1 चुना गया</span>
+          <span style="font-size:13px;font-weight:700;margin-left:6px;">इस कार्बन पर समूह लगाएं या हटाएं:</span>
+        </div>
+        <button type="button" class="sub-btn clear-sub" id="clearCarbonBtn" style="min-height:36px;padding:4px 12px;font-weight:800;">
+          केवल H रखें (हटाएं)
+        </button>
+      </div>
+      <div class="sub-grid" id="substituentButtonsGrid"></div>
+    </div>
+  </section>
+
+  <!-- LIVE RESULT BANNER -->
+  <section class="result-banner">
+    <div class="result-top">
+      <div>
+        <div class="result-label">सही आईयूपीएसी (IUPAC) नाम</div>
+        <div class="result-hi" id="resHindiName">2-क्लोरोब्यूटेन</div>
+        <div class="result-en" id="resEnglishName">2-chlorobutane</div>
+      </div>
+      <div class="class-badge" id="resClassBadge">हैलोऐल्केन (Haloalkane)</div>
+    </div>
+    <div class="formula-pills">
+      <div class="pill"><strong>आणविक सूत्र:</strong> <span id="resMolFormula">C₄H₉Cl</span></div>
+      <div class="pill"><strong>संक्षिप्त सूत्र:</strong> <span id="resCondensedFormula">CH₃-CH(Cl)-CH₂-CH₃</span></div>
+    </div>
+  </section>
+
+  <!-- 2D SVG STRUCTURE VIEWER -->
+  <section class="card">
+    <div class="diagram-header">
+      <h3 class="section-title" style="margin:0;">2D रासायनिक संरचना (Structural Formula)</h3>
+      <div class="view-toggles">
+        <button type="button" class="view-btn active" id="viewExpandedBtn">विस्तृत (Expanded)</button>
+        <button type="button" class="view-btn" id="viewCondensedBtn">संक्षिप्त (Condensed)</button>
+        <button type="button" class="view-btn" id="viewSkeletalBtn">आबंध रेखा (Skeletal)</button>
+      </div>
+    </div>
+
+    <div class="svg-container" id="svgContainer">
+      <!-- Dynamic SVG injected here -->
+    </div>
+
+    <div class="diagram-footer">
+      <label class="num-toggle">
+        <input type="checkbox" id="toggleNumbering" checked>
+        <span>कार्बन की गिनती (1, 2, 3...) दिखाएं</span>
+      </label>
+      <span style="font-size:12px;color:var(--muted);font-weight:700;" id="numberingDirNote">गिनती: बाएं से दाएं (Left ➔ Right)</span>
+    </div>
+  </section>
+
+  <!-- STEP BY STEP BREAKDOWN -->
+  <section class="card">
+    <h3 class="section-title">नामकरण का विश्लेषण (कैसे बना?)</h3>
+    <div class="breakdown-grid">
+      <div class="bd-item">
+        <span>1. पूर्वलग्न (Prefix / शाखा)</span>
+        <strong id="bdPrefix">2-क्लोरो (2-chloro)</strong>
+      </div>
+      <div class="bd-item">
+        <span>2. मूल शब्द (Word Root)</span>
+        <strong id="bdRoot">ब्यूट (But - 4 कार्बन)</strong>
+      </div>
+      <div class="bd-item">
+        <span>3. प्राथमिक अनुलग्न (Primary Suffix)</span>
+        <strong id="bdPrimary">एन (-ane / एकल बंध)</strong>
+      </div>
+      <div class="bd-item">
+        <span>4. द्वितीयक अनुलग्न (Functional Group)</span>
+        <strong id="bdSecondary">कोई नहीं (None)</strong>
+      </div>
+    </div>
+    <div class="rule-note" id="bdRuleNote">
+      गिनती नियम: बाईं ओर से गिनती करने पर क्लोरो (-Cl) समूह को न्यूनतम अंक 2 प्राप्त होता है।
+    </div>
+  </section>
+</main>
+
+<!-- RULES REFERENCE MODAL -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>UP Board कक्षा 12 - IUPAC नामकरण चार्ट</h2>
+      <button type="button" class="close-modal" id="closeRulesBtn">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      <strong>सूत्र:</strong> पूर्वलग्न (Prefix) + मूल शब्द (Word Root) + प्राथमिक अनुलग्न (ane/ene/yne) + द्वितीयक अनुलग्न (Functional Group)
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>कार्बन</th>
+          <th>मूल शब्द</th>
+          <th>कार्बन</th>
+          <th>मूल शब्द</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>C1</td><td>मेथ (Meth)</td><td>C6</td><td>हेक्स (Hex)</td></tr>
+        <tr><td>C2</td><td>एथ (Eth)</td><td>C7</td><td>हेप्ट (Hept)</td></tr>
+        <tr><td>C3</td><td>प्रोप (Prop)</td><td>C8</td><td>ऑक्ट (Oct)</td></tr>
+        <tr><td>C4</td><td>ब्यूट (But)</td><td>C9</td><td>नोन (Non)</td></tr>
+        <tr><td>C5</td><td>पेंट (Pent)</td><td>C10</td><td>डेक (Dec)</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:14px;margin:14px 0 6px;">क्रियात्मक समूहों की वरीयता (Priority Order)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>समूह</th>
+          <th>सूत्र</th>
+          <th>पूर्वलग्न (Prefix)</th>
+          <th>अनुलग्न (Suffix)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>कार्बोक्सिलिक अम्ल</td><td>-COOH</td><td>कार्बोक्सी (Carboxy)</td><td>-ओइक अम्ल (-oic acid)</td></tr>
+        <tr><td>ऐल्डिहाइड</td><td>-CHO</td><td>फॉर्माइल / ऑक्सो</td><td>-ऐल (-al)</td></tr>
+        <tr><td>कीटोन</td><td>&gt;C=O</td><td>ऑक्सो (Oxo)</td><td>-ओन (-one)</td></tr>
+        <tr><td>ऐल्कोहॉल</td><td>-OH</td><td>हाइड्रॉक्सी (Hydroxy)</td><td>-ऑल (-ol)</td></tr>
+        <tr><td>ऐमीन</td><td>-NH₂</td><td>ऐमीनो (Amino)</td><td>-ऐमीन (-amine)</td></tr>
+        <tr><td>हैलो / नाइट्रो</td><td>-F, -Cl, -Br, -I, -NO₂</td><td>फ्लोरो, क्लोरो, ब्रोमो, आयोडो, नाइट्रो</td><td>केवल पूर्वलग्न</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================================================
+     1. CHEMISTRY DICTIONARIES & CONSTANTS
+     ========================================================= */
+  const WORD_ROOTS = {
+    1: { en: "meth", hi: "मेथ" },
+    2: { en: "eth",  hi: "एथ" },
+    3: { en: "prop", hi: "प्रोप" },
+    4: { en: "but",  hi: "ब्यूट" },
+    5: { en: "pent", hi: "पेंट" },
+    6: { en: "hex",  hi: "हेक्स" },
+    7: { en: "hept", hi: "हेप्ट" },
+    8: { en: "oct",  hi: "ऑक्ट" },
+    9: { en: "non",  hi: "नोन" },
+    10:{ en: "dec",  hi: "डेक" }
+  };
+
+  const MULTIPLIERS = {
+    1: { en: "",      hi: "" },
+    2: { en: "di",    hi: "डाई" },
+    3: { en: "tri",   hi: "ट्राई" },
+    4: { en: "tetra", hi: "टेट्रा" },
+    5: { en: "penta", hi: "पेंटा" },
+    6: { en: "hexa",  hi: "हेक्सा" }
+  };
+
+  const SUB_INFO = {
+    Br:   { en: "bromo",   hi: "ब्रोमो",     label: "Br",    shortHi: "ब्रोमो",   color: "#b45309", valency: 1, isFG: false, priority: 0, atoms: { Br: 1 } },
+    Cl:   { en: "chloro",  hi: "क्लोरो",    label: "Cl",    shortHi: "क्लोरो",  color: "#047857", valency: 1, isFG: false, priority: 0, atoms: { Cl: 1 } },
+    Et:   { en: "ethyl",   hi: "एथिल",     label: "C₂H₅",  shortHi: "एथिल",   color: "#0369a1", valency: 1, isFG: false, priority: 0, atoms: { C: 2, H: 5 } },
+    F:    { en: "fluoro",  hi: "फ्लोरो",    label: "F",     shortHi: "फ्लोरो",  color: "#0f766e", valency: 1, isFG: false, priority: 0, atoms: { F: 1 } },
+    I:    { en: "iodo",    hi: "आयोडो",     label: "I",     shortHi: "आयोडो",   color: "#6d28d9", valency: 1, isFG: false, priority: 0, atoms: { I: 1 } },
+    Me:   { en: "methyl",  hi: "मेथिल",     label: "CH₃",   shortHi: "मेथिल",   color: "#1d4ed8", valency: 1, isFG: false, priority: 0, atoms: { C: 1, H: 3 } },
+    Pr:   { en: "propyl",  hi: "प्रोपिल",   label: "C₃H₇",  shortHi: "प्रोपिल", color: "#0284c7", valency: 1, isFG: false, priority: 0, atoms: { C: 3, H: 7 } },
+    NO2:  { en: "nitro",   hi: "नाइट्रो",   label: "NO₂",   shortHi: "नाइट्रो", color: "#9333ea", valency: 1, isFG: false, priority: 0, atoms: { N: 1, O: 2 } },
+    NH2:  { en: "amino",   hi: "ऐमीनो",     label: "NH₂",   shortHi: "ऐमीन",    color: "#4338ca", valency: 1, isFG: true,  priority: 1, atoms: { N: 1, H: 2 } },
+    OH:   { en: "hydroxy", hi: "हाइड्रॉक्सी", label: "OH",   shortHi: "अल्कोहल", color: "#be123c", valency: 1, isFG: true,  priority: 2, atoms: { O: 1, H: 1 } },
+    CO:   { en: "oxo",     hi: "ऑक्सो",     label: "O",     shortHi: "कीटोन",   color: "#dc2626", valency: 2, isFG: true,  priority: 3, atoms: { O: 1 } },
+    CHO:  { en: "formyl",  hi: "फॉर्माइल",  label: "CHO",   shortHi: "एल्डिहाइड",color:"#c2410c", valency: 1, isFG: true,  priority: 4, atoms: { C: 1, H: 1, O: 1 } },
+    COOH: { en: "carboxy", hi: "कार्बोक्सी", label: "COOH", shortHi: "अम्ल",     color: "#991b1b", valency: 1, isFG: true,  priority: 5, atoms: { C: 1, H: 1, O: 2 } },
+    CONH2:{ en: "carbamoyl",hi:"कार्बामॉयल",label: "CONH₂", shortHi: "ऐमाइड",   color: "#4f46e5", valency: 1, isFG: true,  priority: 6, atoms: { C: 1, H: 2, N: 1, O: 1 } },
+    CN:   { en: "cyano",   hi: "साइनो",     label: "CN",    shortHi: "नाइट्राइल",color:"#0f766e", valency: 1, isFG: true,  priority: 7, atoms: { C: 1, N: 1 } }
+  };
+
+  // 16 Essential UP Board Class 12 Quick Examples
+  const QUICK_EXAMPLES = [
+    { label: "मेथेन (Methane)", query: "methane" },
+    { label: "एथेन (Ethane)", query: "ethane" },
+    { label: "एथीन (Ethene)", query: "ethene" },
+    { label: "एथाइन (Ethyne)", query: "ethyne" },
+    { label: "एथेनॉल (Ethanol)", query: "ethanol" },
+    { label: "प्रोपेन-2-ऑल (Propan-2-ol)", query: "propan-2-ol" },
+    { label: "एथेनैल (Ethanal)", query: "ethanal" },
+    { label: "प्रोपेनोन (Propanone)", query: "propanone" },
+    { label: "एथेनोइक अम्ल (Ethanoic acid)", query: "ethanoic acid" },
+    { label: "2-क्लोरोब्यूटेन (2-Chlorobutane)", query: "2-chlorobutane" },
+    { label: "3-ब्रोमोपेंटेन (3-Bromopentane)", query: "3-bromopentane" },
+    { label: "2-मेथिलब्यूटेन (2-Methylbutane)", query: "2-methylbutane" },
+    { label: "2,2-डाईमेथिलप्रोपेन", query: "2,2-dimethylpropane" },
+    { label: "ब्यूट-2-ईन (But-2-ene)", query: "but-2-ene" },
+    { label: "पेंट-1-आइन (Pent-1-yne)", query: "pent-1-yne" },
+    { label: "बेंजीन / फिनॉल (Benzene / Phenol)", query: "phenol" }
+  ];
+
+  // Builder Palette Buttons
+  const BUILDER_BUTTONS = [
+    { code: "OH",   formula: "-OH",   name: "अल्कोहल" },
+    { code: "CHO",  formula: "-CHO",  name: "एल्डिहाइड" },
+    { code: "COOH", formula: "-COOH", name: "अम्ल" },
+    { code: "CO",   formula: "=O",    name: "कीटोन" },
+    { code: "Cl",   formula: "-Cl",   name: "क्लोरो" },
+    { code: "Br",   formula: "-Br",   name: "ब्रोमो" },
+    { code: "I",    formula: "-I",    name: "आयोडो" },
+    { code: "F",    formula: "-F",    name: "फ्लोरो" },
+    { code: "Me",   formula: "-CH₃",  name: "मेथिल" },
+    { code: "Et",   formula: "-C₂H₅", name: "एथिल" },
+    { code: "NH2",  formula: "-NH₂",  name: "ऐमीन" },
+    { code: "BOND", formula: "— / = / ≡", name: "बंध बदलें", isBondBtn: true }
+  ];
+
+  /* =========================================================
+     2. APPLICATION STATE
+     ========================================================= */
+  const state = {
+    mode: "name-to-struct",   // "name-to-struct" | "struct-to-name"
+    isAromatic: false,        // true for benzene derivatives
+    aromaticType: null,       // "benzene" | "toluene" | "phenol" | "aniline" | "benzaldehyde" | "benzoic acid" | "chlorobenzene" | "nitrobenzene"
+    chainLength: 4,
+    bonds: [1, 1, 1],
+    subs: { 1: ["Cl"] },      // 2-chlorobutane by default
+    selectedCarbon: 1,
+    viewStyle: "expanded",    // "expanded" | "condensed" | "skeletal"
+    showNumbering: true,
+    numberingRTL: false
+  };
+
+  /* =========================================================
+     3. VALENCY & SUBSCRIPT HELPERS
+     ========================================================= */
+  function toSubscript(num) {
+    const map = { "0":"₀", "1":"₁", "2":"₂", "3":"₃", "4":"₄", "5":"₅", "6":"₆", "7":"₇", "8":"₈", "9":"₉" };
+    return String(num).split("").map(c => map[c] || c).join("");
+  }
+
+  function getUsedValency(idx, chainLength, bonds, subs) {
+    let used = 0;
+    if (idx > 0) used += bonds[idx - 1];
+    if (idx < chainLength - 1) used += bonds[idx];
+    const list = subs[idx] || [];
+    for (let i = 0; i < list.length; i++) {
+      const code = list[i];
+      used += (SUB_INFO[code] ? SUB_INFO[code].valency : 1);
+    }
+    return used;
+  }
+
+  function getHydrogens(idx, chainLength, bonds, subs) {
+    return Math.max(0, 4 - getUsedValency(idx, chainLength, bonds, subs));
+  }
+
+  /* =========================================================
+     4. HINDI & COMMON NAME NORMALIZATION
+     ========================================================= */
+  function normalizeInputName(raw) {
+    let text = String(raw || "").trim();
+    // If chip format "हिंदी (English)", extract English inside parentheses
+    const paren = text.match(/\(([^)]+)\)/);
+    if (paren && /[a-zA-Z]/.test(paren[1])) {
+      text = paren[1];
+    }
+    let s = text.toLowerCase().trim();
+
+    const trivialMap = {
+      "acetone": "propanone",
+      "ऐसीटोन": "propanone",
+      "एसिटोन": "propanone",
+      "acetic acid": "ethanoic acid",
+      "ऐसीटिक अम्ल": "ethanoic acid",
+      "एसिटिक अम्ल": "ethanoic acid",
+      "formic acid": "methanoic acid",
+      "फॉर्मिक अम्ल": "methanoic acid",
+      "formaldehyde": "methanal",
+      "फॉर्मेल्डिहाइड": "methanal",
+      "acetaldehyde": "ethanal",
+      "ऐसीटैल्डिहाइड": "ethanal",
+      "chloroform": "trichloromethane",
+      "क्लोरोफॉर्म": "trichloromethane",
+      "iodoform": "triiodomethane",
+      "आयोडोफॉर्म": "triiodomethane",
+      "isobutane": "2-methylpropane",
+      "आइसोब्यूटेन": "2-methylpropane",
+      "neopentane": "2,2-dimethylpropane",
+      "नियोपेंटेन": "2,2-dimethylpropane",
+      "ethylene": "ethene",
+      "एथिलीन": "ethene",
+      "acetylene": "ethyne",
+      "ऐसीटिलीन": "ethyne",
+      "ethyl alcohol": "ethanol",
+      "एथिल ऐल्कोहॉल": "ethanol",
+      "methyl alcohol": "methanol",
+      "मेथिल ऐल्कोहॉल": "methanol",
+      "बेंजीन": "benzene",
+      "बेंजिन": "benzene",
+      "फिनॉल": "phenol",
+      "फीनॉल": "phenol",
+      "टॉलूईन": "toluene",
+      "टोल्यूनि": "toluene",
+      "ऐनिलीन": "aniline",
+      "एनिलीन": "aniline",
+      "बेंजैल्डिहाइड": "benzaldehyde",
+      "बेंजोइक अम्ल": "benzoic acid",
+      "क्लोरोबेंजीन": "chlorobenzene",
+      "नाइट्रोबेंजीन": "nitrobenzene"
+    };
+
+    if (trivialMap[s]) return trivialMap[s];
+
+    const hiRules = [
+      [/क्लोरो/g, "chloro"],
+      [/ब्रोमो/g, "bromo"],
+      [/फ्लोरो/g, "fluoro"],
+      [/आयोडो/g, "iodo"],
+      [/नाइट्रो/g, "nitro"],
+      [/मेथिल/g, "methyl"],
+      [/मिथाइल/g, "methyl"],
+      [/एथिल/g, "ethyl"],
+      [/इथाइल/g, "ethyl"],
+      [/प्रोपिल/g, "propyl"],
+      [/हाइड्रॉक्सी/g, "hydroxy"],
+      [/ऐमीनो/g, "amino"],
+      [/अमीनो/g, "amino"],
+      [/डाई/g, "di"],
+      [/डाइ/g, "di"],
+      [/ट्राई/g, "tri"],
+      [/ट्राइ/g, "tri"],
+      [/टेट्रा/g, "tetra"],
+      [/मेथेन/g, "methane"],
+      [/मीथेन/g, "methane"],
+      [/एथेन/g, "ethane"],
+      [/ईथेन/g, "ethane"],
+      [/प्रोपेन/g, "propane"],
+      [/ब्यूटेन/g, "butane"],
+      [/पेंटेन/g, "pentane"],
+      [/हेक्सेन/g, "hexane"],
+      [/हेप्टेन/g, "heptane"],
+      [/ऑक्टेन/g, "octane"],
+      [/नोनेन/g, "nonane"],
+      [/डेकेन/g, "decane"],
+      [/मेथ/g, "meth"],
+      [/एथ/g, "eth"],
+      [/प्रोप/g, "prop"],
+      [/ब्यूट/g, "but"],
+      [/पेंट/g, "pent"],
+      [/हेक्स/g, "hex"],
+      [/हेप्ट/g, "hept"],
+      [/ऑक्ट/g, "oct"],
+      [/नोन/g, "non"],
+      [/डेक/g, "dec"],
+      [/ओइक अम्ल/g, "oic acid"],
+      [/ओइक एसिड/g, "oic acid"],
+      [/एनोइक/g, "anoic"],
+      [/एनॉल/g, "anol"],
+      [/एनाल/g, "anal"],
+      [/एनैल/g, "anal"],
+      [/एनोन/g, "anone"],
+      [/ऐमीन/g, "amine"],
+      [/अमीन/g, "amine"],
+      [/ऐमाइड/g, "amide"],
+      [/नाइट्राइल/g, "nitrile"],
+      [/ऑल/g, "ol"],
+      [/ओन/g, "one"],
+      [/ऐल/g, "al"],
+      [/ईन/g, "ene"],
+      [/आइन/g, "yne"],
+      [/एन/g, "ane"]
+    ];
+
+    for (let i = 0; i < hiRules.length; i++) {
+      s = s.replace(hiRules[i][0], hiRules[i][1]);
+    }
+    return s.replace(/\s*-\s*/g, "-").replace(/\s+/g, " ").trim();
+  }
+
+  /* =========================================================
+     5. RULE-BASED IUPAC NAME -> STRUCTURE PARSER
+     ========================================================= */
+  const AROMATICS_DB = {
+    "benzene": {
+      hiName: "बेंजीन", enName: "benzene", molFormula: "C₆H₆", condensed: "C₆H₆",
+      className: "ऐरोमैटिक हाइड्रोकार्बन (Aromatic)", subLabel: null, subColor: null,
+      prefix: "कोई नहीं (None)", root: "बेंजीन वलय (Benzene Ring - 6C)", primary: "एकांतर द्वि-बंध (Aromatic)", secondary: "कोई नहीं",
+      note: "बेंजीन एक चक्रीय (Cyclic) 6-कार्बन ऐरोमैटिक वलय है जिसमें एकांतर एकल और द्वि-बंध होते हैं।"
+    },
+    "toluene": {
+      hiName: "टॉलूईन (मेथिलबेंजीन)", enName: "toluene (methylbenzene)", molFormula: "C₇H₈", condensed: "C₆H₅-CH₃",
+      className: "ऐरोमैटिक हाइड्रोकार्बन (Arene)", subLabel: "CH₃", subColor: "#1d4ed8",
+      prefix: "मेथिल (Methyl)", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "कोई नहीं",
+      note: "बेंजीन वलय पर -CH₃ (मेथिल) समूह जुड़ने पर मेथिलबेंजीन या टॉलूईन बनता है।"
+    },
+    "methylbenzene": { alias: "toluene" },
+    "phenol": {
+      hiName: "फिनॉल (बेंजीनॉल)", enName: "phenol (benzenol)", molFormula: "C₆H₆O", condensed: "C₆H₅-OH",
+      className: "फिनॉल (Phenol)", subLabel: "OH", subColor: "#be123c",
+      prefix: "कोई नहीं", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "-ऑल (-ol / -OH)",
+      note: "बेंजीन वलय से सीधे -OH समूह जुड़ा होने पर इसे फिनॉल (Phenol) कहते हैं।"
+    },
+    "aniline": {
+      hiName: "ऐनिलीन (बेंजीनैमीन)", enName: "aniline (benzenamine)", molFormula: "C₆H₇N", condensed: "C₆H₅-NH₂",
+      className: "ऐरोमैटिक ऐमीन (Aromatic Amine)", subLabel: "NH₂", subColor: "#4338ca",
+      prefix: "कोई नहीं", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "-ऐमीन (-amine / -NH₂)",
+      note: "बेंजीन वलय पर -NH₂ समूह जुड़ने पर ऐनिलीन या बेंजीनैमीन प्राप्त होता है।"
+    },
+    "benzaldehyde": {
+      hiName: "बेंजैल्डिहाइड", enName: "benzaldehyde", molFormula: "C₇H₆O", condensed: "C₆H₅-CHO",
+      className: "ऐरोमैटिक ऐल्डिहाइड (Aldehyde)", subLabel: "CHO", subColor: "#c2410c",
+      prefix: "कोई नहीं", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "-कार्बैल्डिहाइड (-CHO)",
+      note: "बेंजीन वलय से -CHO समूह जुड़ा होने पर बेंजैल्डिहाइड बनता है।"
+    },
+    "benzoic acid": {
+      hiName: "बेंजोइक अम्ल", enName: "benzoic acid", molFormula: "C₇H₆O₂", condensed: "C₆H₅-COOH",
+      className: "ऐरोमैटिक कार्बोक्सिलिक अम्ल", subLabel: "COOH", subColor: "#991b1b",
+      prefix: "कोई नहीं", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "-ओइक अम्ल (-COOH)",
+      note: "बेंजीन वलय पर -COOH समूह जुड़ा होने पर बेंजोइक अम्ल बनता है।"
+    },
+    "chlorobenzene": {
+      hiName: "क्लोरोबेंजीन", enName: "chlorobenzene", molFormula: "C₆H₅Cl", condensed: "C₆H₅-Cl",
+      className: "हैलोऐरीन (Haloarene)", subLabel: "Cl", subColor: "#047857",
+      prefix: "क्लोरो (Chloro)", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "कोई नहीं",
+      note: "बेंजीन वलय के एक हाइड्रोजन का प्रतिस्थापन -Cl द्वारा होने पर क्लोरोबेंजीन बनता है।"
+    },
+    "nitrobenzene": {
+      hiName: "नाइट्रोबेंजीन", enName: "nitrobenzene", molFormula: "C₆H₅NO₂", condensed: "C₆H₅-NO₂",
+      className: "नाइट्रो यौगिक (Nitro Compound)", subLabel: "NO₂", subColor: "#9333ea",
+      prefix: "नाइट्रो (Nitro)", root: "बेंजीन (Benzene)", primary: "ऐरोमैटिक वलय", secondary: "कोई नहीं",
+      note: "बेंजीन वलय पर -NO₂ (नाइट्रो) समूह जुड़ने पर नाइट्रोबेंजीन बनता है।"
+    }
+  };
+
+  function parseIUPACName(rawInput) {
+    const name = normalizeInputName(rawInput);
+    if (!name) {
+      throw new Error("कृपया कोई IUPAC नाम लिखें (जैसे: ethanol, 2-chlorobutane, प्रोपेनोन)।");
+    }
+
+    // Check Aromatic Compounds First
+    if (AROMATICS_DB[name]) {
+      const key = AROMATICS_DB[name].alias || name;
+      return { isAromatic: true, aromaticType: key };
+    }
+
+    // Identify Main Carbon Chain Word Root (longest / last non-alkyl root)
+    const roots = [
+      { key: "dec",  len: 10 },
+      { key: "non",  len: 9 },
+      { key: "oct",  len: 8 },
+      { key: "hept", len: 7 },
+      { key: "hex",  len: 6 },
+      { key: "pent", len: 5 },
+      { key: "but",  len: 4 },
+      { key: "prop", len: 3 },
+      { key: "eth",  len: 2 },
+      { key: "meth", len: 1 }
+    ];
+
+    let foundRoot = null;
+    let rootIdx = -1;
+
+    for (let i = 0; i < roots.length; i++) {
+      const r = roots[i];
+      const rx = new RegExp("(" + r.key + ")(?=an|en|yn|ol|al|on|oic|amin|amid|nitril|-)", "g");
+      let m;
+      while ((m = rx.exec(name)) !== null) {
+        const tail = name.slice(m.index + r.key.length);
+        if (tail.startsWith("yl")) continue; // skip methyl, ethyl, propyl prefixes
+        if (m.index >= rootIdx) {
+          rootIdx = m.index;
+          foundRoot = r;
+        }
+      }
+    }
+
+    if (!foundRoot) {
+      throw new Error(`"${rawInput}" समझ में नहीं आया। कृपया सही IUPAC नाम लिखें (उदाहरण: butane, 2-chloropropane, ethanol, but-2-ene, benzene)।`);
+    }
+
+    const chainLength = foundRoot.len;
+    const bonds = new Array(Math.max(0, chainLength - 1)).fill(1);
+    const subs = {};
+
+    function addSub(posIdx, code) {
+      if (posIdx < 0 || posIdx >= chainLength) {
+        throw new Error(`स्थिति संख्या (${posIdx + 1}) मुख्य श्रृंखला (C1–C${chainLength}) से बाहर है।`);
+      }
+      if (!subs[posIdx]) subs[posIdx] = [];
+      subs[posIdx].push(code);
+    }
+
+    const prefixStr = name.slice(0, rootIdx);
+    const suffixStr = name.slice(rootIdx + foundRoot.key.length);
+
+    // Parse Unsaturation (-ene, -yne, -1,3-diene, etc.)
+    const eneMatch = suffixStr.match(/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?en(?:e|\b|o|a)/);
+    if (eneMatch) {
+      if (chainLength < 2) throw new Error("एल्कीन (-ene) के लिए कम से कम 2 कार्बन आवश्यक हैं।");
+      const locs = eneMatch[1] ? eneMatch[1].split(",").map(n => parseInt(n, 10) - 1) : [0];
+      locs.forEach(bIdx => {
+        if (bIdx < 0 || bIdx >= bonds.length) {
+          throw new Error(`द्वि-बंध की स्थिति (${bIdx + 1}) गलत है।`);
+        }
+        bonds[bIdx] = 2;
+      });
+    }
+
+    const yneMatch = suffixStr.match(/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?yn(?:e|\b|o|a)/);
+    if (yneMatch) {
+      if (chainLength < 2) throw new Error("एल्काइन (-yne) के लिए कम से कम 2 कार्बन आवश्यक हैं।");
+      const locs = yneMatch[1] ? yneMatch[1].split(",").map(n => parseInt(n, 10) - 1) : [0];
+      locs.forEach(bIdx => {
+        if (bIdx < 0 || bIdx >= bonds.length) {
+          throw new Error(`त्रि-बंध की स्थिति (${bIdx + 1}) गलत है।`);
+        }
+        bonds[bIdx] = 3;
+      });
+    }
+
+    // Parse Principal Functional Group in Suffix
+    if (/oic\s*acid/.test(suffixStr)) {
+      addSub(0, "CO");
+      addSub(0, "OH");
+    } else if (/amide\b/.test(suffixStr)) {
+      addSub(0, "CO");
+      addSub(0, "NH2");
+    } else if (/nitrile\b/.test(suffixStr)) {
+      if (chainLength < 2) throw new Error("नाइट्राइल के लिए कम से कम 2 कार्बन (जैसे ethanenitrile) लिखें।");
+      bonds[0] = 3;
+      // Terminal C with triple bond to N represented cleanly via CN if chainLength==1 else special
+      addSub(0, "CN");
+      bonds[0] = 1;
+    } else if (/(?:-?(\d+)-?)?al\b/.test(suffixStr)) {
+      addSub(0, "CO");
+    } else if (/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?one\b/.test(suffixStr)) {
+      if (chainLength < 3) throw new Error("कीटोन (-one) के लिए कम से कम 3 कार्बन (propanone) आवश्यक हैं।");
+      const m = suffixStr.match(/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?one\b/);
+      const locs = m[1] ? m[1].split(",").map(n => parseInt(n, 10) - 1) : [1];
+      locs.forEach(p => addSub(p, "CO"));
+    } else if (/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?ol\b/.test(suffixStr)) {
+      const m = suffixStr.match(/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?ol\b/);
+      const locs = m[1] ? m[1].split(",").map(n => parseInt(n, 10) - 1) : [0];
+      locs.forEach(p => addSub(p, "OH"));
+    } else if (/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?amine\b/.test(suffixStr)) {
+      const m = suffixStr.match(/(?:-?(\d+(?:,\d+)*)-?)?(?:di|tri)?amine\b/);
+      const locs = m[1] ? m[1].split(",").map(n => parseInt(n, 10) - 1) : [0];
+      locs.forEach(p => addSub(p, "NH2"));
+    }
+
+    // Parse Prefixes (Substituents)
+    const prefixRules = [
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?bromo/g,   code: "Br" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?chloro/g,  code: "Cl" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?fluoro/g,  code: "F" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?iodo/g,    code: "I" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?nitro/g,   code: "NO2" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?methyl/g,  code: "Me" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?ethyl/g,   code: "Et" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?propyl/g,  code: "Pr" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?hydroxy/g, code: "OH" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?amino/g,   code: "NH2" },
+      { rx: /(?:(\d+(?:,\d+)*)-)?(?:di|tri|tetra|penta)?oxo/g,     code: "CO" }
+    ];
+
+    for (let i = 0; i < prefixRules.length; i++) {
+      const rule = prefixRules[i];
+      let m;
+      while ((m = rule.rx.exec(prefixStr)) !== null) {
+        if (m[1]) {
+          const locs = m[1].split(",").map(n => parseInt(n, 10) - 1);
+          locs.forEach(p => addSub(p, rule.code));
+        } else {
+          let defPos = 0;
+          if (rule.code === "Me" && chainLength >= 3) defPos = 1;
+          if (rule.code === "Et" && chainLength >= 5) defPos = 2;
+          let mult = 1;
+          if (m[0].includes("di")) mult = 2;
+          else if (m[0].includes("tri")) mult = 3;
+          else if (m[0].includes("tetra")) mult = 4;
+          for (let k = 0; k < mult; k++) addSub(defPos, rule.code);
+        }
+      }
+    }
+
+    // Validate Valency <= 4 for all carbons
+    for (let i = 0; i < chainLength; i++) {
+      const used = getUsedValency(i, chainLength, bonds, subs);
+      if (used > 4) {
+        throw new Error(`कार्बन C${i + 1} पर संयोजकता (Valency) 4 से अधिक हो रही है! कृपया सही अंक जांचें।`);
+      }
+    }
+
+    return { isAromatic: false, chainLength, bonds, subs };
+  }
+
+  /* =========================================================
+     6. STRUCTURE -> IUPAC NAME CALCULATOR (UP BOARD RULES)
+     ========================================================= */
+  function calculateIUPACFromStructure(chainLength, bonds, subs) {
+    const isCOOH = (i) => {
+      const s = subs[i] || [];
+      return (i === 0 || i === chainLength - 1) && s.includes("CO") && s.includes("OH");
+    };
+    const isCHO = (i) => {
+      const s = subs[i] || [];
+      return (i === 0 || i === chainLength - 1) && s.includes("CO") && !s.includes("OH");
+    };
+
+    // 1. Find Highest Priority Functional Group
+    let maxPrio = 0;
+    let mainFG = null;
+
+    for (let i = 0; i < chainLength; i++) {
+      const s = subs[i] || [];
+      if (isCOOH(i)) {
+        if (5 > maxPrio) { maxPrio = 5; mainFG = "COOH"; }
+      } else if (isCHO(i)) {
+        if (4 > maxPrio) { maxPrio = 4; mainFG = "CHO"; }
+      } else {
+        for (let k = 0; k < s.length; k++) {
+          const code = s[k];
+          const info = SUB_INFO[code];
+          if (info && info.isFG && info.priority > maxPrio) {
+            maxPrio = info.priority;
+            mainFG = code;
+          }
+        }
+      }
+    }
+
+    // 2. Compare Left-to-Right vs Right-to-Left Numbering
+    function scoreDirection(rtl) {
+      const posOf = (idx) => rtl ? (chainLength - idx) : (idx + 1);
+      const bondPosOf = (bIdx) => rtl ? (chainLength - 1 - bIdx) : (bIdx + 1);
+
+      const fgLocs = [];
+      const bondLocs = [];
+      const subLocs = [];
+
+      for (let i = 0; i < chainLength; i++) {
+        const p = posOf(i);
+        const s = subs[i] || [];
+        if (mainFG === "COOH" && isCOOH(i)) fgLocs.push(p);
+        else if (mainFG === "CHO" && isCHO(i)) fgLocs.push(p);
+        else if (mainFG && s.includes(mainFG) && !isCOOH(i) && !isCHO(i)) fgLocs.push(p);
+
+        if (!isCOOH(i) && !isCHO(i)) {
+          for (let k = 0; k < s.length; k++) {
+            if (s[k] !== mainFG) subLocs.push(p);
+          }
+        }
+      }
+
+      for (let b = 0; b < bonds.length; b++) {
+        if (bonds[b] > 1) bondLocs.push(bondPosOf(b));
+      }
+
+      fgLocs.sort((a, b) => a - b);
+      bondLocs.sort((a, b) => a - b);
+      subLocs.sort((a, b) => a - b);
+
+      return { fgLocs, bondLocs, subLocs, posOf, bondPosOf };
+    }
+
+    function compareArr(a, b) {
+      const len = Math.min(a.length, b.length);
+      for (let i = 0; i < len; i++) {
+        if (a[i] !== b[i]) return a[i] - b[i];
+      }
+      return 0;
+    }
+
+    const ltr = scoreDirection(false);
+    const rtl = scoreDirection(true);
+    let useRTL = false;
+    let ruleNote = "गिनती नियम: बाईं से दाईं ओर (Left ➔ Right) मानक क्रमांकन किया गया है।";
+
+    if (compareArr(ltr.fgLocs, rtl.fgLocs) !== 0) {
+      useRTL = compareArr(ltr.fgLocs, rtl.fgLocs) > 0;
+      const minLoc = useRTL ? rtl.fgLocs[0] : ltr.fgLocs[0];
+      ruleNote = `गिनती नियम: मुख्य क्रियात्मक समूह को न्यूनतम अंक (${minLoc}) देने के लिए ${useRTL ? "दाएं से बाएं (Right ➔ Left)" : "बाएं से दाएं (Left ➔ Right)"} गिनती की गई है।`;
+    } else if (compareArr(ltr.bondLocs, rtl.bondLocs) !== 0) {
+      useRTL = compareArr(ltr.bondLocs, rtl.bondLocs) > 0;
+      const minLoc = useRTL ? rtl.bondLocs[0] : ltr.bondLocs[0];
+      ruleNote = `गिनती नियम: द्वि/त्रि-बंध को न्यूनतम अंक (${minLoc}) देने के लिए ${useRTL ? "दाएं से बाएं" : "बाएं से दाएं"} गिनती की गई है।`;
+    } else if (compareArr(ltr.subLocs, rtl.subLocs) !== 0) {
+      useRTL = compareArr(ltr.subLocs, rtl.subLocs) > 0;
+      const minLoc = useRTL ? rtl.subLocs[0] : ltr.subLocs[0];
+      ruleNote = `गिनती नियम: शाखा/प्रतिस्थापी समूह को न्यूनतम अंक (${minLoc}) देने के लिए ${useRTL ? "दाएं से बाएं" : "बाएं से दाएं"} गिनती की गई है।`;
+    }
+
+    const chosen = useRTL ? rtl : ltr;
+
+    // 3. Collect Prefixes in Alphabetical Order
+    const prefixMap = {};
+    for (let i = 0; i < chainLength; i++) {
+      if (isCOOH(i) || isCHO(i)) continue;
+      const p = chosen.posOf(i);
+      const s = subs[i] || [];
+      for (let k = 0; k < s.length; k++) {
+        const code = s[k];
+        if (code === mainFG) continue;
+        if (!prefixMap[code]) prefixMap[code] = [];
+        prefixMap[code].push(p);
+      }
+    }
+
+    const sortedCodes = Object.keys(prefixMap).sort((a, b) => SUB_INFO[a].en.localeCompare(SUB_INFO[b].en));
+    const prefEnList = [];
+    const prefHiList = [];
+
+    for (let i = 0; i < sortedCodes.length; i++) {
+      const code = sortedCodes[i];
+      const locs = prefixMap[code].sort((a, b) => a - b);
+      const mult = MULTIPLIERS[locs.length] || { en: "", hi: "" };
+      const info = SUB_INFO[code];
+      const locPrefix = (chainLength === 1 && locs.length === 1) ? "" : `${locs.join(",")}-`;
+      prefEnList.push(`${locPrefix}${mult.en}${info.en}`);
+      prefHiList.push(`${locPrefix}${mult.hi}${info.hi}`);
+    }
+
+    const prefixEn = prefEnList.join("-");
+    const prefixHi = prefHiList.join("-");
+
+    // 4. Word Root & Primary Suffix
+    const rootEn = WORD_ROOTS[chainLength].en;
+    const rootHi = WORD_ROOTS[chainLength].hi;
+
+    const eneLocs = [];
+    const yneLocs = [];
+    for (let b = 0; b < bonds.length; b++) {
+      if (bonds[b] === 2) eneLocs.push(chosen.bondPosOf(b));
+      if (bonds[b] === 3) yneLocs.push(chosen.bondPosOf(b));
+    }
+    eneLocs.sort((a, b) => a - b);
+    yneLocs.sort((a, b) => a - b);
+
+    let primEn = "ane";
+    let primHi = "एन";
+    let primBd = "एन (-ane / सभी एकल बंध)";
+
+    if (eneLocs.length > 0 && yneLocs.length === 0) {
+      const m = MULTIPLIERS[eneLocs.length];
+      const locStr = (chainLength <= 3 && eneLocs.length === 1) ? "" : `-${eneLocs.join(",")}-`;
+      primEn = `${locStr}${m.en}ene`;
+      primHi = `${locStr}${m.hi}ईन`;
+      primBd = `${primHi} (${primEn} / द्वि-बंध)`;
+    } else if (yneLocs.length > 0 && eneLocs.length === 0) {
+      const m = MULTIPLIERS[yneLocs.length];
+      const locStr = (chainLength <= 3 && yneLocs.length === 1) ? "" : `-${yneLocs.join(",")}-`;
+      primEn = `${locStr}${m.en}yne`;
+      primHi = `${locStr}${m.hi}आइन`;
+      primBd = `${primHi} (${primEn} / त्रि-बंध)`;
+    } else if (eneLocs.length > 0 && yneLocs.length > 0) {
+      primEn = `-${eneLocs.join(",")}en-${yneLocs.join(",")}yne`;
+      primHi = `-${eneLocs.join(",")}ईन-${yneLocs.join(",")}आइन`;
+      primBd = `${primHi} (द्वि व त्रि-बंध)`;
+    }
+
+    // 5. Secondary Suffix
+    let secEn = "";
+    let secHi = "";
+    let secBd = "कोई नहीं (None)";
+    let className = eneLocs.length > 0 ? "ऐल्कीन (Alkene)" : (yneLocs.length > 0 ? "ऐल्काइन (Alkyne)" : "ऐल्केन (Alkane)");
+
+    if (sortedCodes.some(c => ["F", "Cl", "Br", "I"].includes(c))) {
+      className = "हैलोऐल्केन (Haloalkane)";
+    }
+
+    if (mainFG) {
+      primEn = primEn.replace(/e$/, "");
+      const locs = chosen.fgLocs;
+      const m = MULTIPLIERS[locs.length] || { en: "", hi: "" };
+
+      if (mainFG === "COOH") {
+        secEn = "oic acid";
+        secHi = "ओइक अम्ल";
+        secBd = "ओइक अम्ल (-oic acid / -COOH)";
+        className = "कार्बोक्सिलिक अम्ल (Carboxylic Acid)";
+      } else if (mainFG === "CHO") {
+        secEn = "al";
+        secHi = "ऐल";
+        secBd = "ऐल (-al / -CHO)";
+        className = "ऐल्डिहाइड (Aldehyde)";
+      } else if (mainFG === "CO") {
+        const omit = chainLength <= 3 && locs.length === 1;
+        const locStr = omit ? "" : `-${locs.join(",")}-`;
+        secEn = `${locStr}${m.en}one`;
+        secHi = `${locStr}${m.hi}ओन`;
+        secBd = `${secHi} (${secEn} / >C=O)`;
+        className = "कीटोन (Ketone)";
+      } else if (mainFG === "OH") {
+        const omit = chainLength <= 2 && locs.length === 1;
+        const locStr = omit ? "" : `-${locs.join(",")}-`;
+        secEn = `${locStr}${m.en}ol`;
+        secHi = `${locStr}${m.hi}ऑल`;
+        secBd = `${secHi} (${secEn} / -OH)`;
+        className = "ऐल्कोहॉल (Alcohol)";
+      } else if (mainFG === "NH2") {
+        const omit = chainLength <= 2 && locs.length === 1;
+        const locStr = omit ? "" : `-${locs.join(",")}-`;
+        secEn = `${locStr}${m.en}amine`;
+        secHi = `${locStr}${m.hi}ऐमीन`;
+        secBd = `${secHi} (${secEn} / -NH₂)`;
+        className = "ऐमीन (Amine)";
+      }
+    }
+
+    // 6. Join Full English & Hindi Names
+    const fullEn = (prefixEn ? (/\d$/.test(prefixEn) ? `${prefixEn}-${rootEn}` : `${prefixEn}${rootEn}`) : rootEn) + primEn + secEn;
+
+    let stemHi = `${rootHi}${primHi}`;
+    if (primHi === "एन") {
+      if (secHi === "ऑल") stemHi = `${rootHi}ेनॉल`;
+      else if (secHi === "ऐल") stemHi = `${rootHi}ेनैल`;
+      else if (secHi === "ओन") stemHi = `${rootHi}ेनोन`;
+      else if (secHi === "ओइक अम्ल") stemHi = `${rootHi}ेनोइक अम्ल`;
+      else if (secHi === "ऐमीन") stemHi = `${rootHi}ेनैमीन`;
+      else if (secHi.startsWith("-")) stemHi = `${rootHi}ेन${secHi}`;
+      else stemHi = `${rootHi}ेन`;
+    } else {
+      stemHi = `${rootHi}${primHi}${secHi}`;
+    }
+
+    const fullHi = prefixHi
+      ? (/\d$/.test(prefixHi) ? `${prefixHi}-${stemHi}` : `${prefixHi}${stemHi}`)
+      : stemHi;
+
+    // 7. Compute Molecular & Condensed Formula
+    const counts = { C: 0, H: 0 };
+    const condParts = [];
+
+    for (let i = 0; i < chainLength; i++) {
+      counts.C += 1;
+      const h = getHydrogens(i, chainLength, bonds, subs);
+      counts.H += h;
+      const s = subs[i] || [];
+
+      for (let k = 0; k < s.length; k++) {
+        const atoms = SUB_INFO[s[k]].atoms;
+        Object.keys(atoms).forEach(el => {
+          counts[el] = (counts[el] || 0) + atoms[el];
+        });
+      }
+
+      let piece = "C";
+      if (isCOOH(i)) {
+        piece = "COOH";
+      } else if (isCHO(i)) {
+        piece = "CHO";
+      } else {
+        if (h === 1) piece += "H";
+        else if (h > 1) piece += "H" + toSubscript(h);
+        for (let k = 0; k < s.length; k++) {
+          if (s[k] === "CO") piece += "O";
+          else piece += `(${SUB_INFO[s[k]].label})`;
+        }
+      }
+
+      if (i < chainLength - 1) {
+        piece += (bonds[i] === 1 ? "-" : (bonds[i] === 2 ? "=" : "≡"));
+      }
+      condParts.push(piece);
+    }
+
+    let molFormula = "";
+    if (counts.C > 0) molFormula += "C" + (counts.C > 1 ? toSubscript(counts.C) : "");
+    if (counts.H > 0) molFormula += "H" + (counts.H > 1 ? toSubscript(counts.H) : "");
+    Object.keys(counts).filter(k => k !== "C" && k !== "H" && counts[k] > 0).sort().forEach(el => {
+      molFormula += el + (counts[el] > 1 ? toSubscript(counts[el]) : "");
+    });
+
+    return {
+      useRTL,
+      hiName: fullHi,
+      enName: fullEn,
+      molFormula,
+      condensedFormula: condParts.join(""),
+      className,
+      prefixBd: prefixHi ? `${prefixHi} (${prefixEn})` : "कोई नहीं (None)",
+      rootBd: `${rootHi} (${rootEn.charAt(0).toUpperCase() + rootEn.slice(1)} - ${chainLength} कार्बन)`,
+      primBd,
+      secBd,
+      ruleNote
+    };
+  }
+
+  /* =========================================================
+     7. RESPONSIVE SVG STRUCTURE RENDERER
+     ========================================================= */
+  function createSvgEl(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const key in attrs) {
+      el.setAttribute(key, attrs[key]);
+    }
+    return el;
+  }
+
+  function drawBondSvg(svg, x1, y1, x2, y2, order, strokeColor) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+
+    if (order === 1) {
+      svg.appendChild(createSvgEl("line", { x1, y1, x2, y2, stroke: strokeColor, "stroke-width": 2.6, "stroke-linecap": "round" }));
+    } else if (order === 2) {
+      const off = 3.5;
+      svg.appendChild(createSvgEl("line", { x1: x1 + nx * off, y1: y1 + ny * off, x2: x2 + nx * off, y2: y2 + ny * off, stroke: strokeColor, "stroke-width": 2.4, "stroke-linecap": "round" }));
+      svg.appendChild(createSvgEl("line", { x1: x1 - nx * off, y1: y1 - ny * off, x2: x2 - nx * off, y2: y2 - ny * off, stroke: strokeColor, "stroke-width": 2.4, "stroke-linecap": "round" }));
+    } else if (order === 3) {
+      const off = 5;
+      svg.appendChild(createSvgEl("line", { x1, y1, x2, y2, stroke: strokeColor, "stroke-width": 2.2, "stroke-linecap": "round" }));
+      svg.appendChild(createSvgEl("line", { x1: x1 + nx * off, y1: y1 + ny * off, x2: x2 + nx * off, y2: y2 + ny * off, stroke: strokeColor, "stroke-width": 2.2, "stroke-linecap": "round" }));
+      svg.appendChild(createSvgEl("line", { x1: x1 - nx * off, y1: y1 - ny * off, x2: x2 - nx * off, y2: y2 - ny * off, stroke: strokeColor, "stroke-width": 2.2, "stroke-linecap": "round" }));
+    }
+  }
+
+  function renderAromaticSvg(container, type) {
+    const data = AROMATICS_DB[type];
+    const W = 520;
+    const H = 270;
+    const svg = createSvgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
+
+    const cx = 230;
+    const cy = 145;
+    const r = 56;
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = (-90 + i * 60) * Math.PI / 180;
+      pts.push({ x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) });
+    }
+
+    // Hexagon outer ring
+    for (let i = 0; i < 6; i++) {
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % 6];
+      drawBondSvg(svg, p1.x, p1.y, p2.x, p2.y, 1, "#1e293b");
+    }
+
+    // Inner Aromatic Circle
+    svg.appendChild(createSvgEl("circle", {
+      cx, cy, r: 34, fill: "none", stroke: "#0284c7", "stroke-width": 2.4
+    }));
+
+    // Substituent at top vertex (pts[0])
+    if (data.subLabel) {
+      drawBondSvg(svg, pts[0].x, pts[0].y, pts[0].x, pts[0].y - 44, 1, "#1e293b");
+      const txt = createSvgEl("text", {
+        x: pts[0].x, y: pts[0].y - 54, "text-anchor": "middle",
+        fill: data.subColor, "font-size": "18", "font-weight": "800",
+        "font-family": "ui-monospace, monospace"
+      });
+      txt.textContent = data.subLabel;
+      svg.appendChild(txt);
+    }
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  function renderStructureSvg() {
+    const container = document.getElementById("svgContainer");
+    if (state.isAromatic) {
+      renderAromaticSvg(container, state.aromaticType);
+      return;
+    }
+
+    const n = state.chainLength;
+    const isExpanded = state.viewStyle === "expanded";
+    const isSkeletal = state.viewStyle === "skeletal";
+
+    const stepX = isSkeletal ? 78 : Math.max(92, Math.min(115, 760 / Math.max(1, n)));
+    const padX = 85;
+    const W = Math.max(460, padX * 2 + (n - 1) * stepX);
+    const H = 280;
+    const cy = 145;
+    const branchLen = isExpanded ? 58 : 50;
+
+    const svg = createSvgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
+
+    if (isSkeletal) {
+      // Skeletal Zig-Zag View
+      const coords = [];
+      for (let i = 0; i < n; i++) {
+        coords.push({
+          x: padX + i * stepX,
+          y: n === 1 ? cy : (i % 2 === 0 ? cy + 18 : cy - 18)
+        });
+      }
+
+      if (n === 1) {
+        const t = createSvgEl("text", { x: W / 2, y: cy, "text-anchor": "middle", "dominant-baseline": "central", "font-size": "20", "font-weight": "800", fill: "#0f172a" });
+        t.textContent = "CH₄";
+        svg.appendChild(t);
+      } else {
+        for (let i = 0; i < n - 1; i++) {
+          drawBondSvg(svg, coords[i].x, coords[i].y, coords[i + 1].x, coords[i + 1].y, state.bonds[i], "#334155");
+
+          // Invisible wider clickable hit area for bond cycling
+          const hitLine = createSvgEl("line", {
+            x1: coords[i].x, y1: coords[i].y, x2: coords[i + 1].x, y2: coords[i + 1].y,
+            stroke: "transparent", "stroke-width": 22, style: "cursor:pointer"
+          });
+          hitLine.addEventListener("click", () => cycleBond(i));
+          svg.appendChild(hitLine);
+        }
+
+        for (let i = 0; i < n; i++) {
+          const pt = coords[i];
+          const isTop = (i % 2 === 1);
+          const dirY = isTop ? -1 : 1;
+          const sList = state.subs[i] || [];
+
+          sList.forEach((code, idx) => {
+            const info = SUB_INFO[code];
+            const dx = idx === 0 ? 0 : (idx % 2 === 1 ? -22 : 22);
+            const tx = pt.x + dx;
+            const ty = pt.y + dirY * 46;
+            drawBondSvg(svg, pt.x, pt.y, tx, ty - dirY * 12, info.valency, "#334155");
+            if (code !== "Me") {
+              const lbl = createSvgEl("text", {
+                x: tx, y: ty, "text-anchor": "middle", "dominant-baseline": "central",
+                fill: info.color, "font-size": "15", "font-weight": "800", "font-family": "ui-monospace, monospace"
+              });
+              lbl.textContent = info.label;
+              svg.appendChild(lbl);
+            }
+          });
+
+          // Interactive Carbon Dot
+          const hitDot = createSvgEl("circle", {
+            cx: pt.x, cy: pt.y, r: 16,
+            fill: (state.mode === "struct-to-name" && state.selectedCarbon === i) ? "rgba(2, 132, 199, 0.22)" : "transparent",
+            stroke: (state.mode === "struct-to-name" && state.selectedCarbon === i) ? "#0284c7" : "none",
+            "stroke-width": 2, style: "cursor:pointer"
+          });
+          hitDot.addEventListener("click", () => selectCarbonNode(i));
+          svg.appendChild(hitDot);
+
+          if (state.showNumbering) {
+            const num = state.numberingRTL ? (n - i) : (i + 1);
+            const by = isTop ? pt.y - 18 : pt.y + 18;
+            svg.appendChild(createSvgEl("circle", { cx: pt.x, cy: by, r: 9.5, fill: "#fee2e2" }));
+            const nt = createSvgEl("text", { x: pt.x, y: by, "text-anchor": "middle", "dominant-baseline": "central", fill: "#b91c1c", "font-size": "11", "font-weight": "800" });
+            nt.textContent = num;
+            svg.appendChild(nt);
+          }
+        }
+      }
+
+      container.innerHTML = "";
+      container.appendChild(svg);
+      return;
+    }
+
+    // Expanded or Condensed Linear View
+    const startX = n === 1 ? W / 2 : (W - (n - 1) * stepX) / 2;
+
+    // 1. Draw Main C-C Bonds
+    for (let i = 0; i < n - 1; i++) {
+      const x1 = startX + i * stepX;
+      const x2 = startX + (i + 1) * stepX;
+      const midX = (x1 + x2) / 2;
+
+      if (state.mode === "struct-to-name") {
+        svg.appendChild(createSvgEl("circle", { cx: midX, cy, r: 13, fill: "#ecfdf5", stroke: "#a7f3d0", "stroke-width": 1.2 }));
+      }
+
+      drawBondSvg(svg, x1 + 17, cy, x2 - 17, cy, state.bonds[i], "#334155");
+
+      // Clickable hit target for bond
+      const hitBond = createSvgEl("rect", {
+        x: x1 + 18, y: cy - 18, width: Math.max(10, stepX - 36), height: 36,
+        fill: "transparent", style: "cursor:pointer"
+      });
+      hitBond.addEventListener("click", () => cycleBond(i));
+      svg.appendChild(hitBond);
+    }
+
+    // 2. Draw Each Carbon Node + Attached Groups + Hydrogens
+    for (let i = 0; i < n; i++) {
+      const cx = startX + i * stepX;
+      const hCount = getHydrogens(i, n, state.bonds, state.subs);
+      const sList = state.subs[i] || [];
+
+      const attachments = [];
+      for (let k = 0; k < sList.length; k++) {
+        const info = SUB_INFO[sList[k]];
+        attachments.push({ label: info.label, color: info.color, order: info.valency });
+      }
+      if (isExpanded) {
+        for (let h = 0; h < hCount; h++) {
+          attachments.push({ label: "H", color: "#64748b", order: 1 });
+        }
+      }
+
+      const slots = [
+        { dx: 0, dy: -branchLen },
+        { dx: 0, dy: branchLen }
+      ];
+      if (i === 0) slots.push({ dx: -branchLen, dy: 0 });
+      if (i === n - 1) slots.push({ dx: branchLen, dy: 0 });
+
+      attachments.forEach((att, idx) => {
+        const slot = slots[idx] || { dx: 24, dy: -branchLen };
+        const tx = cx + slot.dx;
+        const ty = cy + slot.dy;
+        const ang = Math.atan2(slot.dy, slot.dx);
+
+        drawBondSvg(
+          svg,
+          cx + Math.cos(ang) * 16,
+          cy + Math.sin(ang) * 16,
+          tx - Math.cos(ang) * 16,
+          ty - Math.sin(ang) * 16,
+          att.order,
+          "#334155"
+        );
+
+        const lbl = createSvgEl("text", {
+          x: tx, y: ty, "text-anchor": "middle", "dominant-baseline": "central",
+          fill: att.color, "font-size": "15.5", "font-weight": "800",
+          "font-family": "ui-monospace, monospace"
+        });
+        lbl.textContent = att.label;
+        svg.appendChild(lbl);
+      });
+
+      // Highlight selected carbon in builder mode
+      if (state.mode === "struct-to-name" && state.selectedCarbon === i) {
+        svg.appendChild(createSvgEl("circle", {
+          cx, cy, r: 21, fill: "rgba(2, 132, 199, 0.16)", stroke: "#0284c7", "stroke-width": 2.2
+        }));
+      }
+
+      // Carbon Text
+      const cText = createSvgEl("text", {
+        x: cx, y: cy, "text-anchor": "middle", "dominant-baseline": "central",
+        fill: "#0f172a", "font-size": "17", "font-weight": "800",
+        "font-family": "ui-monospace, monospace", style: "cursor:pointer"
+      });
+      if (isExpanded) {
+        cText.textContent = "C";
+      } else {
+        cText.textContent = hCount === 0 ? "C" : (hCount === 1 ? "CH" : "CH" + toSubscript(hCount));
+      }
+      svg.appendChild(cText);
+
+      // Clickable hit circle for Carbon
+      const hitC = createSvgEl("circle", {
+        cx, cy, r: 22, fill: "transparent", style: "cursor:pointer"
+      });
+      hitC.addEventListener("click", () => selectCarbonNode(i));
+      svg.appendChild(hitC);
+
+      // Numbering Badge
+      if (state.showNumbering) {
+        const num = state.numberingRTL ? (n - i) : (i + 1);
+        const badgeY = cy - (attachments.length > 0 ? branchLen + 23 : 27);
+        svg.appendChild(createSvgEl("circle", { cx, cy: badgeY, r: 10, fill: "#fee2e2" }));
+        const numText = createSvgEl("text", {
+          x: cx, y: badgeY, "text-anchor": "middle", "dominant-baseline": "central",
+          fill: "#b91c1c", "font-size": "11", "font-weight": "800"
+        });
+        numText.textContent = num;
+        svg.appendChild(numText);
+      }
+    }
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  /* =========================================================
+     8. UI SYNCHRONIZATION & ACTIONS
+     ========================================================= */
+  function showStatus(msg, type) {
+    const box = document.getElementById("statusBox");
+    if (!msg) {
+      box.className = "status-box";
+      box.textContent = "";
+      return;
+    }
+    box.className = "status-box " + (type || "info");
+    box.textContent = msg;
+  }
+
+  function updateUI() {
+    if (state.isAromatic) {
+      const a = AROMATICS_DB[state.aromaticType];
+      document.getElementById("resHindiName").textContent = a.hiName;
+      document.getElementById("resEnglishName").textContent = a.enName;
+      document.getElementById("resMolFormula").textContent = a.molFormula;
+      document.getElementById("resCondensedFormula").textContent = a.condensed;
+      document.getElementById("resClassBadge").textContent = a.className;
+      document.getElementById("bdPrefix").textContent = a.prefix;
+      document.getElementById("bdRoot").textContent = a.root;
+      document.getElementById("bdPrimary").textContent = a.primary;
+      document.getElementById("bdSecondary").textContent = a.secondary;
+      document.getElementById("bdRuleNote").textContent = a.note;
+      document.getElementById("numberingDirNote").textContent = "चक्रीय ऐरोमैटिक वलय (Aromatic Ring)";
+    } else {
+      const res = calculateIUPACFromStructure(state.chainLength, state.bonds, state.subs);
+      state.numberingRTL = res.useRTL;
+
+      document.getElementById("resHindiName").textContent = res.hiName;
+      document.getElementById("resEnglishName").textContent = res.enName;
+      document.getElementById("resMolFormula").textContent = res.molFormula;
+      document.getElementById("resCondensedFormula").textContent = res.condensedFormula;
+      document.getElementById("resClassBadge").textContent = res.className;
+      document.getElementById("bdPrefix").textContent = res.prefixBd;
+      document.getElementById("bdRoot").textContent = res.rootBd;
+      document.getElementById("bdPrimary").textContent = res.primBd;
+      document.getElementById("bdSecondary").textContent = res.secBd;
+      document.getElementById("bdRuleNote").textContent = res.ruleNote;
+      document.getElementById("numberingDirNote").textContent = res.useRTL
+        ? "गिनती: दाएं से बाएं (Right ➔ Left)"
+        : "गिनती: बाएं से दाएं (Left ➔ Right)";
+    }
+
+    // Update C1..C8 active buttons
+    const cBtns = document.querySelectorAll(".c-btn");
+    cBtns.forEach((btn, idx) => {
+      btn.classList.toggle("active", !state.isAromatic && (idx + 1) === state.chainLength);
+    });
+
+    document.getElementById("selectedCarbonBadge").textContent = `C${state.selectedCarbon + 1} चुना गया`;
+    renderStructureSvg();
+  }
+
+  function runNameToStructure() {
+    const val = document.getElementById("iupacInput").value;
+    try {
+      const parsed = parseIUPACName(val);
+      if (parsed.isAromatic) {
+        state.isAromatic = true;
+        state.aromaticType = parsed.aromaticType;
+      } else {
+        state.isAromatic = false;
+        state.aromaticType = null;
+        state.chainLength = parsed.chainLength;
+        state.bonds = parsed.bonds;
+        state.subs = parsed.subs;
+        state.selectedCarbon = 0;
+      }
+      showStatus("", "");
+      updateUI();
+    } catch (err) {
+      showStatus(err.message, "error");
+    }
+  }
+
+  function switchTab(mode) {
+    state.mode = mode;
+    const t1 = document.getElementById("tabNameToStruct");
+    const t2 = document.getElementById("tabStructToName");
+    const p1 = document.getElementById("panelNameToStruct");
+    const p2 = document.getElementById("panelStructToName");
+
+    if (mode === "name-to-struct") {
+      t1.classList.add("active");
+      t2.classList.remove("active");
+      p1.classList.remove("hidden");
+      p2.classList.add("hidden");
+    } else {
+      t2.classList.add("active");
+      t1.classList.remove("active");
+      p2.classList.remove("hidden");
+      p1.classList.add("hidden");
+      if (state.isAromatic) {
+        state.isAromatic = false;
+        state.chainLength = 4;
+        state.bonds = [1, 1, 1];
+        state.subs = {};
+        state.selectedCarbon = 0;
+      }
+    }
+    updateUI();
+  }
+
+  function setChainLength(len) {
+    if (len < 1 || len > 8) return;
+    state.isAromatic = false;
+    state.chainLength = len;
+    while (state.bonds.length < len - 1) state.bonds.push(1);
+    while (state.bonds.length > Math.max(0, len - 1)) state.bonds.pop();
+    Object.keys(state.subs).forEach(k => {
+      if (parseInt(k, 10) >= len) delete state.subs[k];
+    });
+    if (state.selectedCarbon >= len) state.selectedCarbon = len - 1;
+    updateUI();
+  }
+
+  function selectCarbonNode(idx) {
+    if (state.isAromatic) return;
+    if (state.mode !== "struct-to-name") {
+      switchTab("struct-to-name");
+    }
+    state.selectedCarbon = idx;
+    updateUI();
+  }
+
+  function cycleBond(bondIdx) {
+    if (state.isAromatic || bondIdx < 0 || bondIdx >= state.bonds.length) return;
+    if (state.mode !== "struct-to-name") {
+      switchTab("struct-to-name");
+    }
+    const prev = state.bonds[bondIdx];
+    const next = (prev % 3) + 1;
+    state.bonds[bondIdx] = next;
+
+    const v1 = getUsedValency(bondIdx, state.chainLength, state.bonds, state.subs);
+    const v2 = getUsedValency(bondIdx + 1, state.chainLength, state.bonds, state.subs);
+    if (v1 > 4 || v2 > 4) {
+      state.bonds[bondIdx] = 1;
+    }
+    updateUI();
+  }
+
+  function applySubstituent(code) {
+    if (code === "BOND") {
+      if (state.chainLength < 2) {
+        alertBox("द्वि या त्रि-बंध के लिए कम से कम 2 कार्बन (C2) चुनें।");
+        return;
+      }
+      const bIdx = Math.min(state.selectedCarbon, state.bonds.length - 1);
+      cycleBond(bIdx);
+      return;
+    }
+
+    const idx = state.selectedCarbon;
+    if (!state.subs[idx]) state.subs[idx] = [];
+
+    if (code === "COOH" || code === "CHO") {
+      if (idx !== 0 && idx !== state.chainLength - 1) {
+        alertBox(`-${code} समूह केवल कार्बन श्रृंखला के सिरे (C1 या C${state.chainLength}) पर जुड़ सकता है।`);
+        return;
+      }
+      const backup = [...state.subs[idx]];
+      state.subs[idx] = code === "COOH" ? ["CO", "OH"] : ["CO"];
+      if (getUsedValency(idx, state.chainLength, state.bonds, state.subs) > 4) {
+        state.subs[idx] = backup;
+        alertBox(`कार्बन C${idx + 1} पर संयोजकता (4) से अधिक हो रही है! पहले द्वि/त्रि-बंध को एकल बंध करें।`);
+        return;
+      }
+      updateUI();
+      return;
+    }
+
+    const needed = SUB_INFO[code].valency;
+    const used = getUsedValency(idx, state.chainLength, state.bonds, state.subs);
+    if (used + needed > 4) {
+      alertBox(`कार्बन C${idx + 1} की चारों संयोजकता (4 bonds) पहले से भरी हैं! नया समूह जोड़ने के लिए पहले 'केवल H रखें (हटाएं)' दबाएं।`);
+      return;
+    }
+
+    state.subs[idx].push(code);
+    updateUI();
+  }
+
+  function alertBox(msg) {
+    // Non-blocking inline alert inside builder panel
+    let el = document.getElementById("builderAlert");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "builderAlert";
+      el.className = "status-box error";
+      document.getElementById("panelStructToName").appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.style.display = "none"; }, 4000);
+  }
+
+  function setViewStyle(style) {
+    state.viewStyle = style;
+    document.getElementById("viewExpandedBtn").classList.toggle("active", style === "expanded");
+    document.getElementById("viewCondensedBtn").classList.toggle("active", style === "condensed");
+    document.getElementById("viewSkeletalBtn").classList.toggle("active", style === "skeletal");
+    renderStructureSvg();
+  }
+
+  /* =========================================================
+     9. INITIALIZE DOM & EVENT LISTENERS
+     ========================================================= */
+  function init() {
+    // Populate 16 Quick Example Chips
+    const chipsBox = document.getElementById("quickChipsContainer");
+    QUICK_EXAMPLES.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = item.label;
+      btn.addEventListener("click", () => {
+        document.getElementById("iupacInput").value = item.query;
+        runNameToStructure();
+      });
+      chipsBox.appendChild(btn);
+    });
+
+    // Populate C1 - C8 Buttons
+    const cNumBox = document.getElementById("cNumberBtns");
+    for (let i = 1; i <= 8; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "c-btn";
+      b.textContent = "C" + i;
+      b.addEventListener("click", () => setChainLength(i));
+      cNumBox.appendChild(b);
+    }
+
+    // Populate Builder Substituent Buttons
+    const subGrid = document.getElementById("substituentButtonsGrid");
+    BUILDER_BUTTONS.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sub-btn" + (item.isBondBtn ? " bond-sub" : "");
+      b.innerHTML = `<span class="sub-formula">${item.formula}</span><span class="sub-name">${item.name}</span>`;
+      b.addEventListener("click", () => applySubstituent(item.code));
+      subGrid.appendChild(b);
+    });
+
+    // Tab Listeners
+    document.getElementById("tabNameToStruct").addEventListener("click", () => switchTab("name-to-struct"));
+    document.getElementById("tabStructToName").addEventListener("click", () => switchTab("struct-to-name"));
+
+    // Search & Live Input Listeners
+    const inp = document.getElementById("iupacInput");
+    inp.value = "2-chlorobutane";
+    document.getElementById("generateBtn").addEventListener("click", runNameToStructure);
+    document.getElementById("clearInputBtn").addEventListener("click", () => {
+      inp.value = "";
+      inp.focus();
+      showStatus("", "");
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runNameToStructure();
+    });
+    inp.addEventListener("input", () => {
+      const val = inp.value.trim();
+      if (!val) { showStatus("", ""); return; }
+      try {
+        const parsed = parseIUPACName(val);
+        if (parsed.isAromatic) {
+          state.isAromatic = true;
+          state.aromaticType = parsed.aromaticType;
+        } else {
+          state.isAromatic = false;
+          state.chainLength = parsed.chainLength;
+          state.bonds = parsed.bonds;
+          state.subs = parsed.subs;
+          state.selectedCarbon = 0;
+        }
+        showStatus("", "");
+        updateUI();
+      } catch (e) {
+        // Wait for complete word while typing
+      }
+    });
+
+    // Builder Controls
+    document.getElementById("decChainBtn").addEventListener("click", () => setChainLength(state.chainLength - 1));
+    document.getElementById("incChainBtn").addEventListener("click", () => setChainLength(state.chainLength + 1));
+    document.getElementById("clearCarbonBtn").addEventListener("click", () => {
+      delete state.subs[state.selectedCarbon];
+      updateUI();
+    });
+    document.getElementById("resetBuilderBtn").addEventListener("click", () => {
+      state.isAromatic = false;
+      state.chainLength = 4;
+      state.bonds = [1, 1, 1];
+      state.subs = {};
+      state.selectedCarbon = 0;
+      updateUI();
+    });
+
+    // View Toggles
+    document.getElementById("viewExpandedBtn").addEventListener("click", () => setViewStyle("expanded"));
+    document.getElementById("viewCondensedBtn").addEventListener("click", () => setViewStyle("condensed"));
+    document.getElementById("viewSkeletalBtn").addEventListener("click", () => setViewStyle("skeletal"));
+    document.getElementById("toggleNumbering").addEventListener("change", (e) => {
+      state.showNumbering = e.target.checked;
+      renderStructureSvg();
+    });
+
+    // Modal Listeners
+    const modal = document.getElementById("rulesModal");
+    document.getElementById("openRulesBtn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeRulesBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Initial Render
+    updateUI();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
+```
